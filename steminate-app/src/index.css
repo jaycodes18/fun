@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-h: 72px;
+}
+
+@layer base {
+  * {
+    @apply border-glass-border;
+  }
+
+  html {
+    scroll-behavior: auto; /* Lenis owns scrolling */
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-base text-ink font-sans antialiased;
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, rgba(31, 95, 209, 0.16), transparent 55%),
+      radial-gradient(90% 60% at 85% 10%, rgba(224, 49, 49, 0.08), transparent 60%),
+      linear-gradient(180deg, #070b14 0%, #0b1220 60%, #070b14 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tightest text-ink;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: rgba(77, 141, 255, 0.3);
+    color: #fff;
+  }
+
+  /* Focus visibility for keyboard users */
+  :focus-visible {
+    outline: 2px solid var(--focus, #4d8dff);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .glass-card {
+    @apply glass rounded-xl2 relative overflow-hidden;
+    transition:
+      transform 0.5s var(--ease-premium),
+      border-color 0.5s var(--ease-premium),
+      box-shadow 0.5s var(--ease-premium);
+  }
+
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      140% 120% at 50% -20%,
+      rgba(77, 141, 255, 0.14),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-premium);
+    pointer-events: none;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(77, 141, 255, 0.35);
+    box-shadow:
+      0 24px 60px -30px rgba(0, 0, 0, 0.9),
+      0 0 40px -12px rgba(77, 141, 255, 0.35);
+  }
+
+  .glass-card:hover::before {
+    opacity: 1;
+  }
+
+  /* Thin animated gradient divider */
+  .divider-gradient {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(77, 141, 255, 0.5) 30%,
+      rgba(255, 77, 77, 0.5) 70%,
+      transparent
+    );
+    background-size: 200% 100%;
+    opacity: 0.7;
+  }
+
+  .gradient-text {
+    background: linear-gradient(120deg, #ffffff 20%, #9dc0ff 55%, #ffb3b3 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Gradient-border pill for secondary buttons */
+  .gradient-border {
+    position: relative;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .gradient-border::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(120deg, rgba(77, 141, 255, 0.7), rgba(255, 77, 77, 0.55));
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .section-pad {
+    @apply px-6 md:px-10 lg:px-16;
+  }
+
+  .container-max {
+    @apply mx-auto w-full max-w-6xl;
+  }
+
+  /* Animated data-flow line for the Texas map */
+  .data-line {
+    stroke-dasharray: 3 7;
+    animation: data-dash 2.6s linear infinite;
+  }
+
+  @keyframes data-dash {
+    to {
+      stroke-dashoffset: -20;
+    }
+  }
+
+  /* Film grain / noise overlay */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Custom cursor: hide native pointer only when custom cursor is active (desktop) */
+.custom-cursor-active,
+.custom-cursor-active a,
+.custom-cursor-active button,
+.custom-cursor-active [role="button"] {
+  cursor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

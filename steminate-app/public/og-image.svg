@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="ogbg" cx="50%" cy="12%" r="90%">
+      <stop offset="0%" stop-color="#12203c" />
+      <stop offset="45%" stop-color="#0B1220" />
+      <stop offset="100%" stop-color="#070B14" />
+    </radialGradient>
+    <linearGradient id="ogline" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4D8DFF" />
+      <stop offset="100%" stop-color="#FF4D4D" />
+    </linearGradient>
+    <linearGradient id="ogtext" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="60%" stop-color="#9DC0FF" />
+      <stop offset="100%" stop-color="#FFB3B3" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ogbg)" />
+  <g stroke="url(#ogline)" stroke-width="2" opacity="0.5">
+    <line x1="250" y1="180" x2="470" y2="330" />
+    <line x1="470" y1="330" x2="720" y2="230" />
+    <line x1="720" y1="230" x2="950" y2="400" />
+    <line x1="470" y1="330" x2="620" y2="500" />
+    <line x1="250" y1="180" x2="720" y2="230" />
+  </g>
+  <g>
+    <circle cx="250" cy="180" r="9" fill="#4D8DFF" />
+    <circle cx="470" cy="330" r="11" fill="#4D8DFF" />
+    <circle cx="720" cy="230" r="9" fill="#4D8DFF" />
+    <circle cx="950" cy="400" r="10" fill="#E03131" />
+    <circle cx="620" cy="500" r="8" fill="#4D8DFF" />
+  </g>
+  <text x="80" y="300" font-family="'Space Grotesk', sans-serif" font-size="34" letter-spacing="6" fill="#AEB8CC">STEMINATE TEXAS</text>
+  <text x="76" y="380" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="76" fill="url(#ogtext)">STEM, built by students.</text>
+  <text x="80" y="450" font-family="'Inter', sans-serif" font-size="30" fill="#AEB8CC">Free hackathons, workshops &amp; build nights  across Texas.</text>
+</svg>
